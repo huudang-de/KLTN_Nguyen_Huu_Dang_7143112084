@@ -1,0 +1,33 @@
+# Python / Virtual Environments
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+venv/
+.venv/
+.venv_clean/
+*.egg-info/
+
+# Environment & Secrets
+.env
+.env.*
+!.env.example
+
+# Data & Local Databases (không commit dữ liệu thô hoặc tệp nhị phân lớn)
+02. Pipeline ETL/data/raw/**
+02. Pipeline ETL/data/staging/**
+02. Pipeline ETL/data/mart/**
+02. Pipeline ETL/data/quarantine/**
+!02. Pipeline ETL/data/**/.gitkeep
+*.duckdb
+*.duckdb.wal
+*.parquet
+*.zip
+*.gz
+*.rar
+*.pbix
+
+# Office temp files & OS noise
+~$*
+.DS_Store
+Thumbs.db

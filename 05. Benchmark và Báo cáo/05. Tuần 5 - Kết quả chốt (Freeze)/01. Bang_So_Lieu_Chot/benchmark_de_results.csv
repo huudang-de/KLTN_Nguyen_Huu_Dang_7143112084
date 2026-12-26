@@ -1,0 +1,5 @@
+﻿scenario_id,description,repeats,duckdb_time_med_s,duckdb_time_min_s,pandas_time_med_s,pandas_time_min_s,speedup_x,duckdb_peak_py_mb,pandas_peak_py_mb,duckdb_rss_delta_mb,pandas_rss_delta_mb,output_rows,exact_match
+S1_Scan_Filter,Quét 434.755 dòng & lọc phiên khớp lệnh,3,0.0792,0.0613,2.7056,2.5878,34.15,0.0,282.12,11.21,272.38,429539,True
+S2_GroupBy_KPI,Tổng hợp đa chiều 3 khóa & 4 KPI vi cấu trúc,3,0.094,0.0911,2.2344,2.217,23.76,0.29,282.12,19.14,270.49,48,True
+S3_Star_Join,Star Schema JOIN 4 bảng (Fact + 3 Dim) & GroupBy,3,0.1186,0.1005,3.3911,3.0711,28.59,0.22,515.68,15.56,479.38,36,True
+S4_Window_15m,Window Function 15 phút & lọc Basis >= 30 bps,3,0.2299,0.2153,2.7221,2.459,11.84,0.15,282.12,74.19,276.25,164,True

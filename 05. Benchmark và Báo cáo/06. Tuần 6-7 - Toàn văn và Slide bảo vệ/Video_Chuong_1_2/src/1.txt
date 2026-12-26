@@ -1,0 +1,40 @@
+﻿1.2|Cơ sở lý luận và tổng quan
+Thanh khoản|Bán nhanh có làm giá giảm mạnh?|Giả sử hai cổ phiếu cùng giảm hai phần trăm. Làm sao biết cổ phiếu nào khó bán hơn?
+Giá trị khớp|A · 10 tỷ đồng     B · 1 tỷ đồng|Trong ví dụ này, cổ phiếu A giao dịch mười tỷ đồng. Cổ phiếu B chỉ giao dịch một tỷ đồng.
+Tác động giá|B cao gấp 10 lần A trên mỗi tỷ đồng|Chia mức giảm tuyệt đối cho giá trị giao dịch, ta thấy ở B, mỗi tỷ đồng đi kèm biến động lớn gấp mười lần. Đó là trực giác của thước đo Amihud.
+1.1|Một bản ghi đi qua ba tầng
+Tầng thô|Tệp gốc  +  mã băm SHA-256|Muốn kiểm tra lại một cảnh báo, ta cần biết dữ liệu ban đầu trông thế nào. Tầng đầu giữ nguyên tệp và lưu mã băm để phát hiện thay đổi.
+Chuẩn hóa|Đổi múi giờ  →  quy đổi giá  →  tách lỗi|Ở tầng thứ hai, hệ thống đưa các nguồn về cùng múi giờ và đơn vị giá. Bản ghi lỗi được giữ riêng để điều tra.
+Phân tích|Dữ liệu sạch  →  chỉ báo  →  báo cáo|Tầng cuối tổ chức số liệu sạch cho việc tính chỉ báo. Kiến trúc ba tầng này cho phép làm lại từng bước từ cùng một đầu vào.
+1.1|Một cây nến có đáng tin không?
+Đầy đủ · duy nhất|Mỗi mã có đủ mốc phút cần kiểm tra?|Hãy kiểm tra xem có phút nào bị thiếu hay xuất hiện hai lần. Khi chạy lại một tệp, số dòng hợp lệ phải giữ nguyên.
+Hợp lệ · nhất quán|Thấp nhất  ≤  Đóng cửa  ≤  Cao nhất|Nếu giá đóng cửa cao hơn giá cao nhất của phút, cây nến tự mâu thuẫn. Giữa các nguồn, ta còn phải kiểm tra đơn vị giá.
+Chính xác · kịp thời|Đối chiếu nguồn và thời điểm có dữ liệu|Một mức giá hợp lệ vẫn có thể sai. Đối chiếu nguồn thứ hai và kiểm tra thời điểm công bố giúp hoàn thiện sáu chiều chất lượng dữ liệu.
+1.1   /   1.5|Truy vấn hàng triệu dòng trên máy cá nhân
+Bảng sự kiện|Giá đóng cửa, khối lượng, thời điểm|Trong lược đồ hình sao, bảng sự kiện lưu các phép đo. Ví dụ, một dòng cho biết giá và khối lượng của một mã tại một phút.
+Bảng chiều|Mã nào?   Ngành nào?   Phiên nào?|Các bảng chiều bổ sung ngữ cảnh. Nhờ khóa liên kết, ta có thể nhóm giao dịch theo ngành mà không cần lặp tên ngành trên từng dòng.
+DuckDB + Parquet|Chỉ đọc những cột cần thiết|Khi chỉ cần giá đóng cửa và khối lượng, công cụ truy vấn đọc các cột đó trực tiếp từ tệp nén. Python điều phối các bước xử lý.
+1.2|Vì sao lực bán có thể tự khuếch đại?
+Cú sốc bên ngoài|Đồng USD mạnh lên  →  áp lực tỷ giá|Theo khung lý thuyết của khóa luận, đồng đô la mạnh lên có thể gây sức ép lên tỷ giá và dòng vốn tại thị trường mới nổi.
+Ký quỹ|Giá giảm  →  thiếu tài sản bảo đảm|Khi giá giảm, tài sản bảo đảm cũng mất giá. Người vay có thể phải nộp thêm tiền hoặc bán cổ phiếu để giảm dư nợ.
+Vòng xoáy|Bán giải chấp  →  giá tiếp tục giảm|Nếu bên mua rút lui, cùng một lượng bán sẽ đẩy giá xuống sâu hơn. Giá giảm lại làm tăng áp lực ký quỹ, tạo thành vòng xoáy thanh khoản.
+1.2|Khi giá sàn che khuất áp lực bán
+Biên độ HOSE|±7% trong phiên thông thường|Khi cổ phiếu chạm sàn, giá khớp không thể giảm thêm trong phiên. Nhưng người muốn bán có thể vẫn đang xếp hàng.
+Basis|Giá VN30F1M  −  chỉ số VN30|Để tìm dấu hiệu khác, ta lấy giá hợp đồng tương lai tháng gần nhất trừ chỉ số cơ sở tại cùng một phút.
+Ví dụ minh họa|1.185  −  1.200  =  −15 điểm|Nếu hợp đồng ở một nghìn một trăm tám mươi lăm điểm và chỉ số ở một nghìn hai trăm, chênh lệch âm mười lăm điểm có thể phản ánh nhu cầu phòng vệ.
+1.2|Đọc áp lực mua bán từ nến một phút
+BVC|Ước lượng phần mua và phần bán|Dữ liệu công khai thiếu sổ lệnh chi tiết. Tác giả dùng biến động giá so với lịch sử để ước lượng phần khối lượng mua và bán chủ động.
+VPIN|Mất cân bằng có kéo dài không?|Nếu phần bán liên tục áp đảo phần mua, độ mất cân bằng tăng. Chỉ số này đo độ lớn, nên cần xem thêm chiều của dòng lệnh.
+Garman–Klass|Mở cửa  ·  Cao nhất  ·  Thấp nhất  ·  Đóng cửa|Giá có thể giảm sâu rồi hồi lại ngay trong một phút. Dùng cả bốn mức giá giúp nhận ra dao động mà riêng giá đóng cửa dễ bỏ sót.
+1.3|Đánh giá một tín hiệu cảnh báo
+Có căng thẳng|Phát hiện đúng  hoặc  bỏ sót|Phương pháp tín hiệu của ba tác giả, viết tắt là K L R, đối chiếu cảnh báo hiện tại với điều xảy ra sau đó. Nếu có căng thẳng, ta đếm số lần phát hiện và bỏ sót.
+Không căng thẳng|Báo động giả  hoặc  im lặng đúng|Ở những phút không có căng thẳng trong cửa sổ tương lai, mỗi lần phát cảnh báo là một báo động giả.
+NSR = FAR / TPR|Ví dụ     10%  /  50%  =  0,20|Giả sử tỷ lệ báo giả là mười phần trăm và tỷ lệ phát hiện là năm mươi phần trăm. Chia hai tỷ lệ, ta được hệ số nhiễu trên tín hiệu bằng không phẩy hai.
+1.3|Lúc 10 giờ, ta biết được điều gì?
+09:59|Lịch sử dùng để đặt ngưỡng|Giả sử ta đang tính cảnh báo cho mười giờ sáng. Ngưỡng so sánh chỉ được học từ những phút đã hoàn tất trước thời điểm đó.
+10:00|Nến hiện tại  +  bối cảnh ngày trước|Khi cây nến mười giờ kết thúc, ta so sánh nó với ngưỡng. Với dữ liệu ngày, ta chỉ ghép giá trị của phiên trước hoặc cũ hơn.
+Sau 10:00|Dữ liệu tương lai chỉ để chấm kết quả|Đưa giá đóng cửa chiều nay vào tín hiệu buổi sáng sẽ làm lộ tương lai. Kết quả kiểm tra khi đó có thể đẹp hơn khả năng vận hành thực tế.
+1.4   /   1.5|Hai khoảng trống khóa luận đặt ra
+Tổng quan|Liên thị trường · Vĩ mô · Cảnh báo · Hạ tầng|Tác giả tổng hợp bốn nhánh nghiên cứu và khảo sát các nền tảng dữ liệu trong nước. Từ đó, hai câu hỏi vẫn cần được giải quyết cùng nhau.
+Hạ tầng|Có thể chạy lại và đối soát với chi phí thấp?|Câu hỏi thứ nhất là làm sao kết hợp nhiều nguồn công khai trên máy cá nhân, đồng thời truy được từng con số về tệp gốc.
+Kiểm chứng|Cảnh báo có đứng vững qua cú sốc mới?|Câu hỏi thứ hai là liệu tín hiệu theo phút còn hữu ích khi giữ nguyên tham số và chuyển sang một cú sốc khác. Chương hai trình bày cách kiểm tra.

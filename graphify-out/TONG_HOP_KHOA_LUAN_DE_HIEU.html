@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tổng hợp Khóa luận Dễ hiểu — Nguyễn Hữu Đăng (7143112084)</title>
+<style>
+  :root {
+    --bg: #f4f7fb;
+    --card: #ffffff;
+    --navy: #0f2744;
+    --blue: #1d5ca8;
+    --teal: #0e8a8a;
+    --amber: #c26d08;
+    --red: #b91c1c;
+    --purple: #6d28d9;
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: #dce4f0;
+    --shadow: 0 6px 20px rgba(15, 39, 68, 0.06);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+  }
+  header {
+    background: linear-gradient(135deg, #0f2744 0%, #1d5ca8 100%);
+    color: #fff;
+    padding: 28px 36px 24px;
+    border-bottom: 4px solid var(--teal);
+  }
+  header h1 { font-size: 24px; margin-bottom: 6px; letter-spacing: -0.2px; }
+  header p { color: #dbeafe; font-size: 14px; max-width: 960px; }
+  .hero-kpis {
+    display: flex; flex-wrap: wrap; gap: 12px; margin-top: 18px;
+  }
+  .kpi-pill {
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.22);
+    border-radius: 10px; padding: 8px 14px; font-size: 13px;
+  }
+  .kpi-pill b { font-size: 16px; color: #fff; margin-right: 6px; }
+  .toolbar {
+    display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+    padding: 14px 36px; background: #fff; border-bottom: 1px solid var(--border);
+    position: sticky; top: 0; z-index: 10;
+  }
+  .toolbar span { font-size: 13px; color: var(--muted); font-weight: 600; margin-right: 6px; }
+  .btn {
+    border: 1px solid var(--border); background: #fff; color: var(--text);
+    padding: 7px 14px; border-radius: 999px; font-size: 13px; font-weight: 600;
+    cursor: pointer; transition: all 0.15s;
+  }
+  .btn:hover { background: #eff6ff; border-color: var(--blue); }
+  .btn.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+  .layout {
+    display: grid; grid-template-columns: 1fr 370px; gap: 22px;
+    padding: 22px 36px 40px; max-width: 1520px; margin: 0 auto;
+  }
+  @media (max-width: 1080px) { .layout { grid-template-columns: 1fr; } }
+  .flow { display: flex; flex-direction: column; gap: 18px; }
+  .lane {
+    background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+    padding: 18px 20px; box-shadow: var(--shadow); transition: opacity 0.2s;
+  }
+  .lane.dim { opacity: 0.28; }
+  .lane-head {
+    display: flex; align-items: center; gap: 10px; margin-bottom: 14px;
+    font-size: 15px; font-weight: 700; color: var(--navy);
+  }
+  .step-badge {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 26px; height: 26px; border-radius: 50%; color: #fff; font-size: 13px; font-weight: 700;
+  }
+  .grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px;
+  }
+  .node {
+    border: 2px solid var(--border); border-radius: 12px; padding: 13px 14px;
+    background: #fcfdff; cursor: pointer; transition: transform 0.12s, border-color 0.15s, box-shadow 0.15s;
+  }
+  .node:hover { transform: translateY(-2px); box-shadow: 0 8px 18px rgba(15,39,68,0.09); }
+  .node.selected { border-color: var(--navy) !important; background: #eff6ff; box-shadow: 0 0 0 3px rgba(29,92,168,0.16); }
+  .node .tag {
+    display: inline-block; font-size: 11px; font-weight: 700; padding: 2px 8px;
+    border-radius: 6px; margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.3px;
+  }
+  .node h3 { font-size: 14.5px; color: var(--navy); margin-bottom: 4px; }
+  .node p { font-size: 12.5px; color: var(--muted); }
+  .arrow-down {
+    text-align: center; color: var(--blue); font-size: 20px; line-height: 1; margin: -8px 0;
+  }
+  .panel {
+    background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+    padding: 20px; box-shadow: var(--shadow); height: fit-content; position: sticky; top: 76px;
+  }
+  .panel .hint { font-size: 12px; color: var(--teal); font-weight: 700; text-transform: uppercase; letter-spacing: 0.4px; margin-bottom: 6px; }
+  .panel h2 { font-size: 19px; color: var(--navy); margin-bottom: 10px; line-height: 1.3; }
+  .panel .desc { font-size: 14px; color: var(--text); margin-bottom: 14px; }
+  .panel ul { list-style: none; display: flex; flex-direction: column; gap: 8px; margin-bottom: 14px; }
+  .panel li {
+    background: #f8fafc; border-left: 3px solid var(--blue); padding: 8px 10px;
+    border-radius: 0 8px 8px 0; font-size: 13px;
+  }
+  .panel .conn-title { font-size: 12px; font-weight: 700; color: var(--muted); text-transform: uppercase; margin: 12px 0 6px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chip {
+    background: #eff6ff; color: var(--blue); border: 1px solid #bfdbfe;
+    padding: 4px 9px; border-radius: 999px; font-size: 12px; font-weight: 600; cursor: pointer;
+  }
+  .chip:hover { background: var(--blue); color: #fff; }
+  .blue-b { border-left: 4px solid var(--blue); }
+  .teal-b { border-left: 4px solid var(--teal); }
+  .amber-b { border-left: 4px solid var(--amber); }
+  .red-b { border-left: 4px solid var(--red); }
+  .purple-b { border-left: 4px solid var(--purple); }
+  .tag-blue { background: #dbeafe; color: #1e40af; }
+  .tag-teal { background: #ccfbf1; color: #115e59; }
+  .tag-amber { background: #fef3c7; color: #92400e; }
+  .tag-red { background: #fee2e2; color: #991b1b; }
+  .tag-purple { background: #ede9fe; color: #5b21b6; }
+  footer {
+    text-align: center; padding: 16px; color: var(--muted); font-size: 12.5px;
+    border-top: 1px solid var(--border); background: #fff;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Sơ đồ Tổng hợp Khóa luận Dễ hiểu</h1>
+  <p><strong>Đề tài:</strong> Hệ thống Dữ liệu Đa phân khúc và Cảnh báo sớm Rủi ro Thanh khoản trên Thị trường Chứng khoán Việt Nam (2023–2025) &nbsp;•&nbsp; Nguyễn Hữu Đăng (7143112084) &nbsp;•&nbsp; GVHD: ThS. Nguyễn Sĩ Thiệu</p>
+  <div class="hero-kpis">
+    <div class="kpi-pill"><b>4</b>Tầng dữ liệu</div>
+    <div class="kpi-pill"><b>61</b>Tệp nguồn SHA-256</div>
+    <div class="kpi-pill"><b>535.928</b>Dòng sạch (41 lỗi cách ly)</div>
+    <div class="kpi-pill"><b>119,06×</b>Nhanh hơn Pandas (tải 10x)</div>
+    <div class="kpi-pill"><b>60×</b>Ít RAM hơn</div>
+    <div class="kpi-pill"><b>197 phút</b>Cảnh báo sớm E3</div>
+    <div class="kpi-pill"><b>0,6737</b>ROC-AUC M2 ngoài mẫu</div>
+  </div>
+</header>
+
+<div class="toolbar">
+  <span>Lọc theo phần:</span>
+  <button class="btn active" data-filter="all">Tất cả (5 bước)</button>
+  <button class="btn" data-filter="data">1–2. Nguồn &amp; 4 Tầng dữ liệu</button>
+  <button class="btn" data-filter="de">3. Kỹ thuật dữ liệu (CQ1)</button>
+  <button class="btn" data-filter="ews">4. Cảnh báo sớm (CQ3)</button>
+  <button class="btn" data-filter="app">5. Ứng dụng &amp; Giới hạn</button>
+</div>
+
+<div class="layout">
+  <div class="flow">
+
+    <!-- LANE 1 -->
+    <div class="lane" data-group="data">
+      <div class="lane-head">
+        <span class="step-badge" style="background:var(--navy)">1</span>
+        BÀI TOÁN &amp; 3 CÂU HỎI NGHIÊN CỨU — Khóa luận làm để giải quyết cái gì?
+      </div>
+      <div class="grid">
+        <div class="node blue-b selected" data-id="goal">
+          <span class="tag tag-blue">Ý tưởng chính</span>
+          <h3>Đề tài làm gì trong 1 câu?</h3>
+          <p>Kho dữ liệu mở 0 đồng + cảnh báo sớm khi thanh khoản có nguy cơ cạn kiệt.</p>
+        </div>
+        <div class="node blue-b" data-id="cq1">
+          <span class="tag tag-blue">CQ1</span>
+          <h3>Kỹ thuật dữ liệu &amp; Tốc độ</h3>
+          <p>Gom sạch 4 nguồn, chống trùng, đối soát chéo, nhanh hơn Pandas?</p>
+        </div>
+        <div class="node blue-b" data-id="cq2">
+          <span class="tag tag-blue">CQ2</span>
+          <h3>Động thái rủi ro 4 tầng</h3>
+          <p>Vĩ mô → Ngành → Từng phút biến đổi thế nào qua 3 cú sốc?</p>
+        </div>
+        <div class="node blue-b" data-id="cq3">
+          <span class="tag tag-blue">CQ3</span>
+          <h3>Cảnh báo sớm M2</h3>
+          <p>Không rò rỉ dữ liệu thì M2 tốt hơn M1 và Baseline ra sao?</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="arrow-down">↓</div>
+
+    <!-- LANE 2 -->
+    <div class="lane" data-group="data">
+      <div class="lane-head">
+        <span class="step-badge" style="background:var(--teal)">2</span>
+        4 TẦNG DỮ LIỆU CÔNG KHAI (2023–2025) — Hệ thống nhìn vào những gì?
+      </div>
+      <div class="grid">
+        <div class="node teal-b" data-id="l1">
+          <span class="tag tag-teal">Tầng 1 • Yahoo</span>
+          <h3>Vĩ mô toàn cầu (1D)</h3>
+          <p>USD/VND, DXY, VIX — trễ đúng 1 phiên (T-1) làm bộ lọc rủi ro.</p>
+        </div>
+        <div class="node teal-b" data-id="l2">
+          <span class="tag tag-teal">Tầng 2 • DNSE / VNDirect</span>
+          <h3>Thị trường chung (1D)</h3>
+          <p>7 chuỗi: VNINDEX, VN30, HNX, HNX30, UPCOM, VN30F1M, E1VFVN30.</p>
+        </div>
+        <div class="node teal-b" data-id="l3">
+          <span class="tag tag-teal">Tầng 3 • VCI</span>
+          <h3>8 Ngành ICB HOSE (1D)</h3>
+          <p>Đo đồng pha liên ngành bằng Tỷ lệ hấp thụ rủi ro (AR 60 phiên).</p>
+        </div>
+        <div class="node teal-b" data-id="l4">
+          <span class="tag tag-teal">Tầng 4 • VCI + DNSE</span>
+          <h3>Vi cấu trúc 1 phút (11 mã)</h3>
+          <p>VN30, VN30F1M, E1VFVN30 và 8 cổ phiếu chia 4 nhóm thanh khoản.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="arrow-down">↓</div>
+
+    <!-- LANE 3 -->
+    <div class="lane" data-group="de">
+      <div class="lane-head">
+        <span class="step-badge" style="background:var(--amber)">3</span>
+        ĐƯỜNG ỐNG DỮ LIỆU &amp; KIỂM CHỨNG CHẤT LƯỢNG (CQ1) — Sạch, chuẩn, siêu nhanh
+      </div>
+      <div class="grid">
+        <div class="node amber-b" data-id="dq">
+          <span class="tag tag-amber">Chất lượng</span>
+          <h3>61 tệp SHA-256 &amp; 8 DQ</h3>
+          <p>535.928 dòng sạch, 41 dòng cách ly, sai lệch bảo toàn = 0.</p>
+        </div>
+        <div class="node amber-b" data-id="reconcile">
+          <span class="tag tag-amber">Đối soát</span>
+          <h3>Bắt lỗi DNSE &amp; VN30</h3>
+          <p>Tự bù phiên 03/04/2025 từ VNDirect; đổi mẫu số khối lượng VN30.</p>
+        </div>
+        <div class="node amber-b" data-id="star">
+          <span class="tag tag-amber">Lưu trữ</span>
+          <h3>8 bảng Parquet hình sao</h3>
+          <p>4 bảng Chiều + 4 bảng Sự kiện nén ZSTD, 18/18 Pytest PASS.</p>
+        </div>
+        <div class="node amber-b" data-id="bench">
+          <span class="tag tag-amber">Tốc độ</span>
+          <h3>DuckDB vs Pandas</h3>
+          <p>Nhanh 24,59× (1x) → 119,06× (10x); RAM giảm 60×; đĩa giảm 82,4%.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="arrow-down">↓</div>
+
+    <!-- LANE 4 -->
+    <div class="lane" data-group="ews">
+      <div class="lane-head">
+        <span class="step-badge" style="background:var(--red)">4</span>
+        MÔ HÌNH CẢNH BÁO SỚM &amp; 3 CÚ SỐC (CQ2 &amp; CQ3) — Bắt dấu hiệu từ trước
+      </div>
+      <div class="grid">
+        <div class="node red-b" data-id="shocks">
+          <span class="tag tag-red">3 Cú sốc</span>
+          <h3>E1 → E2 → E3</h3>
+          <p>Hiệu chuẩn E1 (15/04/2024), kiểm ngoài mẫu E2 &amp; mù E3.</p>
+        </div>
+        <div class="node red-b" data-id="klr">
+          <span class="tag tag-red">Mô hình M2</span>
+          <h3>KLR (1/NSR) &amp; 4 chốt</h3>
+          <p>AUC 0,6737; thêm vĩ mô T-1 giảm báo giả 9,54% → 4,86%.</p>
+        </div>
+        <div class="node red-b" data-id="lead">
+          <span class="tag tag-red">Kết quả nổi bật</span>
+          <h3>E3 sớm 197 phút</h3>
+          <p>Bật đèn đỏ lúc 09:15 (20/10/2025) trước khi VN30 thủng -2%.</p>
+        </div>
+        <div class="node red-b" data-id="sens">
+          <span class="tag tag-red">Độ nhạy</span>
+          <h3>Nến 5 phút lọc nhiễu</h3>
+          <p>PR-AUC tăng +17,8% (0,1608 → 0,1895); NSR giảm 0,404 → 0,319.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="arrow-down">↓</div>
+
+    <!-- LANE 5 -->
+    <div class="lane" data-group="app">
+      <div class="lane-head">
+        <span class="step-badge" style="background:var(--purple)">5</span>
+        SẢN PHẨM, ỨNG DỤNG &amp; GIỚI HẠN THỰC TẾ — Đem ra bảo vệ cần nhớ gì?
+      </div>
+      <div class="grid">
+        <div class="node purple-b" data-id="pbi">
+          <span class="tag tag-purple">Sản phẩm</span>
+          <h3>Power BI 4 trang</h3>
+          <p>&gt;40 thước đo DAX, nối thẳng Parquet, chi phí 0 đồng.</p>
+        </div>
+        <div class="node purple-b" data-id="workflow">
+          <span class="tag tag-purple">Quy trình</span>
+          <h3>3 khung giờ sàn HOSE</h3>
+          <p>Trước mở cửa (08:30), phiên sáng (09:15), chiều trước ATC (13:00).</p>
+        </div>
+        <div class="node purple-b" data-id="limits">
+          <span class="tag tag-purple">Trung thực</span>
+          <h3>4 Giới hạn cần nêu rõ</h3>
+          <p>Gap mở cửa E2 (-6 phút), khóa sàn ±7%, AR trọng số 0, chỉ 1 kỳ E1.</p>
+        </div>
+        <div class="node purple-b" data-id="future">
+          <span class="tag tag-purple">Mở rộng</span>
+          <h3>Hướng phát triển</h3>
+          <p>Phủ VN100, luồng WebSocket thời gian thực, sổ lệnh cấp hai.</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- RIGHT DETAIL PANEL -->
+  <aside class="panel" id="detailPanel">
+    <div class="hint" id="pTag">Ý tưởng chính</div>
+    <h2 id="pTitle">Đề tài làm gì trong 1 câu?</h2>
+    <p class="desc" id="pDesc"></p>
+    <ul id="pPoints"></ul>
+    <div class="conn-title">Liên kết trực tiếp với:</div>
+    <div class="chips" id="pChips"></div>
+  </aside>
+</div>
+
+<footer>
+  Mở trực tiếp ngoại tuyến không cần internet • Nhấn vào từng thẻ để xem giải thích ngắn gọn &amp; con số thật từ khóa luận (bản chốt Mốc FREEZE).
+</footer>
+
+<script>
+const DATA = {
+  goal: {
+    tag: "Ý tưởng chính",
+    title: "Đề tài làm gì trong 1 câu?",
+    desc: "Xây dựng một kho dữ liệu mở miễn phí gom 4 tầng thông tin chứng khoán Việt Nam, rồi dùng chúng để cảnh báo sớm khi thanh khoản sắp căng thẳng ngay trong phiên giao dịch.",
+    points: [
+      "Tất cả dữ liệu đều lấy từ nguồn công khai hợp pháp (Yahoo, DNSE, VNDirect, VCI).",
+      "Phục vụ quản trị rủi ro phòng thủ — KHÔNG đưa khuyến nghị mua/bán hay đặt lệnh.",
+      "Điểm mạnh nhất: kết hợp cả Kỹ thuật dữ liệu (DE) lẫn Tài chính định lượng (DA)."
+    ],
+    links: ["cq1", "cq2", "cq3", "pbi"]
+  },
+  cq1: {
+    tag: "Câu hỏi nghiên cứu 1",
+    title: "Kỹ thuật dữ liệu & Tốc độ xử lý",
+    desc: "Làm sao gom sạch dữ liệu lệch nhau từ 4 nguồn API mà không trùng lặp, không mất dòng lỗi, và chạy nhanh hơn cách truyền thống (Pandas đọc CSV)?",
+    points: [
+      "Dùng kiến trúc Medallion 3 tầng (Raw → Staging → Mart).",
+      "Mỗi tệp gốc có mã băm SHA-256 → chạy lại bỏ qua tự động, lệch 0 dòng.",
+      "DuckDB đọc Parquet nhanh gấp 24,59× (1x) và 119,06× (10x)."
+    ],
+    links: ["dq", "reconcile", "star", "bench"]
+  },
+  cq2: {
+    tag: "Câu hỏi nghiên cứu 2",
+    title: "Động thái rủi ro thanh khoản 4 tầng",
+    desc: "Quan sát cách rủi ro lan truyền từ vĩ mô thế giới xuống 8 ngành HOSE rồi bùng ra ở nến 1 phút trong 3 phiên sập lịch sử.",
+    points: [
+      "Áp lực vĩ mô T-1 bật → xác suất VN-Index giảm ≤ -2% tăng gấp 2,74 lần.",
+      "Tỷ lệ hấp thụ rủi ro (AR) 8 ngành nằm vùng cao 0,738 → 0,819 ở 3 ngày sốc.",
+      "Basis VN30F1M − VN30 giãn tới 23,17 điểm; thanh khoản dồn gấp 15× vào phiên ATC."
+    ],
+    links: ["l1", "l2", "l3", "l4"]
+  },
+  cq3: {
+    tag: "Câu hỏi nghiên cứu 3",
+    title: "Hiệu quả mô hình cảnh báo sớm M2",
+    desc: "Khi bịt chặt mọi kiểu rò rỉ tương lai, mô hình đủ 4 tầng (M2) có tốt hơn mô hình chỉ nhìn 1 phút (M1) và mô hình cơ sở (VaR lịch sử) không?",
+    points: [
+      "ROC-AUC ngoài mẫu tăng đều: Baseline 0,5979 → M1 0,6280 → M2 0,6737.",
+      "Thêm vĩ mô T-1 giúp M2 cắt gần nửa báo động giả so với M1 (9,54% → 4,86%).",
+      "Chạy trên 25.970 phút ngoài mẫu gộp của Sự kiện 2 và Sự kiện 3."
+    ],
+    links: ["klr", "shocks", "lead", "sens"]
+  },
+  l1: {
+    tag: "Tầng 1 • Yahoo Finance",
+    title: "Vĩ mô toàn cầu (khung ngày 1D)",
+    desc: "3 biến đo sức ép bên ngoài: tỷ giá USD/VND, chỉ số đồng đô la DXY và chỉ số sợ hãi VIX của Mỹ (giai đoạn 2023–2025).",
+    points: [
+      "Luôn khóa trễ đúng 1 phiên (T-1) khi ghép vào dữ liệu nội phiên để không nhìn trước tương lai.",
+      "Cờ áp lực bật khi VIX ≥ 20 hoặc z-score ≥ 1,5.",
+      "Cả 3 ngày cú sốc đều đã bật cờ vĩ mô từ trước giờ mở cửa sáng."
+    ],
+    links: ["klr", "cq2"]
+  },
+  l2: {
+    tag: "Tầng 2 • DNSE / VNDirect",
+    title: "Thị trường chung (khung ngày 1D)",
+    desc: "7 chuỗi đại diện toàn thị trường: VNINDEX, VN30, HNX, HNX30, UPCOM, phái sinh VN30F1M và quỹ ETF E1VFVN30.",
+    points: [
+      "Kiểm định cho thấy lợi suất VN-Index có đuôi béo (độ nhọn dư 7,97), lệch âm (-1,058) và tụ cụm biến động.",
+      "Khối lượng VN30F1M ngày giảm sâu ≤ -2% cao hơn hẳn ngày thường (p = 2,00 × 10⁻⁷).",
+      "Phát hiện & tự bù phiên VN30 ngày 03/04/2025 bị thiếu ở DNSE."
+    ],
+    links: ["reconcile", "shocks"]
+  },
+  l3: {
+    tag: "Tầng 3 • Vietcap VCI",
+    title: "8 Ngành ICB sàn HOSE (1D)",
+    desc: "Giữ nguyên đủ 8 chỉ số ngành ICB của HOSE (theo chuẩn HOSE 2024): VNREAL, VNMAT, VNFIN, VNIND, VNENE, VNIT, VNCONS, VNHEAL.",
+    points: [
+      "Tính Tỷ lệ hấp thụ rủi ro (AR) bằng PCA trên cửa sổ trượt 60 phiên.",
+      "3 ngành nhạy nhất: Bất động sản (beta 1,17), Nguyên vật liệu (1,12), Tài chính (1,09).",
+      "Lưu ý trung thực: AR biến đổi chậm nên thuật toán tự gán trọng số 0 ở khung 1 phút."
+    ],
+    links: ["limits", "cq2"]
+  },
+  l4: {
+    tag: "Tầng 4 • VCI đối soát DNSE",
+    title: "Vi cấu trúc 1 phút (11 mã)",
+    desc: "Phóng to từng phút qua 3 cửa sổ cú sốc (186 phiên). Gồm VN30, VN30F1M, E1VFVN30 và 8 cổ phiếu chia 4 nhóm hành vi thanh khoản.",
+    points: [
+      "4 nhóm: Trụ (VCB, FPT) • Nhạy ký quỹ (SSI, HPG) • BĐS biến động (VHM, NVL) • Xuất khẩu/CN (GMD, VHC).",
+      "4 nhóm chỉ báo: Basis & lệch ETF, dòng lệnh BVC/VPIN, biến động Garman–Klass và Amihud.",
+      "Ghi nhận rõ: vì sao không gộp thành 8 mã lẻ (cùng ngành Tài chính nhưng VCB khác hẳn SSI khi bán tháo)."
+    ],
+    links: ["reconcile", "lead", "sens"]
+  },
+  dq: {
+    tag: "Quản trị chất lượng",
+    title: "61 tệp nguồn SHA-256 & 8 quy tắc DQ",
+    desc: "Mọi tệp nguồn thô được khóa mã băm SHA-256 và kiểm tra tự động qua 8 quy tắc (DQ-01 đến DQ-08) theo khung DAMA-DMBOK.",
+    points: [
+      "Tổng 535.969 dòng thô → 535.928 dòng sạch + 41 dòng cách ly (40 dòng USD/VND lỗi OHLC + 1 dòng VN30F1M ngoài giờ).",
+      "Sai lệch bảo toàn = 0 dòng; chạy lại chế độ gia tăng bỏ qua 60/60 tệp.",
+      "Chốt DQ-08 = 0 vi phạm (không có biến ngày nào lọt từ tương lai)."
+    ],
+    links: ["star", "reconcile", "cq1"]
+  },
+  reconcile: {
+    tag: "Đối soát đa nguồn",
+    title: "Bắt được 2 lỗi dữ liệu thật từ API công khai",
+    desc: "Không tin mù một nguồn duy nhất: so chéo 9 cặp chuỗi giữa VCI–DNSE (1m) và DNSE–VNDirect (1D) — đạt 7 PASS / 2 WARN.",
+    points: [
+      "Lỗi 1: DNSE thiếu đúng phiên VN30 ngày 03/04/2025 → hệ thống tự bù từ VNDirect (khớp giá 99,46%).",
+      "Lỗi 2: Khối lượng VN30 khung 1 phút lệch lớn (chỉ khớp 13,89%–48,32%) do khác quy ước thỏa thuận → chuyển sang dùng tổng GTGD 8 cổ phiếu.",
+      "VN30F1M (1m) khớp rất tốt: giá 99,52%–99,87%, khối lượng 98,40%–99,57%."
+    ],
+    links: ["dq", "l2", "l4"]
+  },
+  star: {
+    tag: "Lưu trữ hình sao",
+    title: "8 bảng Apache Parquet nén ZSTD",
+    desc: "Dữ liệu sạch tổ chức thành lược đồ hình sao chuẩn Power BI (4 bảng Chiều + 4 bảng Sự kiện), tránh nhân đôi dòng khi lọc chéo.",
+    points: [
+      "4 bảng Chiều: dim_date (1.096), dim_event_phase (3), dim_sector_icb (8), dim_symbol (18).",
+      "4 bảng Sự kiện: mart_macro_market_1d (7.270), mart_sector_1d (5.976), mart_microstructure_1m (434.755), mart_ews_1m (42.383).",
+      "Kiểm thử tự động Pytest đạt 18/18 PASS (gồm tiêm 6 dòng lỗi nhân tạo & test chống rò rỉ)."
+    ],
+    links: ["bench", "pbi", "dq"]
+  },
+  bench: {
+    tag: "Hiệu năng kỹ thuật",
+    title: "DuckDB + Parquet nhanh gấp 119 lần Pandas",
+    desc: "So sánh công bằng trên cùng máy trạm Windows 11 (đo cả RAM vật lý OS RSS bằng psutil vì DuckDB chạy lõi C++).",
+    points: [
+      "Tải 1x (434.755 dòng, S1–S4): tăng tốc TB 24,59×, khớp 4/4 đầu ra, tiết kiệm 82,4% đĩa.",
+      "Tải 10x (4,35 triệu dòng ~ 110 mã VN100): DuckDB mất 0,21s vs Pandas 25,28s (nhanh 119,06×).",
+      "RAM OS RSS tăng đỉnh: DuckDB 45,5 MB vs Pandas 2.738,5 MB (nhẹ RAM hơn 60×)."
+    ],
+    links: ["star", "future"]
+  },
+  shocks: {
+    tag: "Thiết kế kiểm định",
+    title: "3 cú sốc độc lập: E1 → E2 → E3",
+    desc: "Chọn 3 phiên giảm sâu nhất có bản chất kinh tế hoàn toàn khác nhau trong giai đoạn 2023–2025 để kiểm chứng khách quan.",
+    points: [
+      "E1 (15/04/2024, -4,70%): sốc tỷ giá USD/VND & DXY → CHỈ dùng để hiệu chuẩn.",
+      "E2 (03/04/2025, -6,68%): sốc thuế quan Hoa Kỳ qua đêm → kiểm ngoài mẫu đợt 2.",
+      "E3 (20/10/2025, -5,47%): giải chấp ký quỹ nội tại → kiểm định mù độc lập."
+    ],
+    links: ["klr", "lead", "limits"]
+  },
+  klr: {
+    tag: "Mô hình cảnh báo sớm",
+    title: "Phương pháp KLR (1/NSR) & 4 chốt chống rò rỉ",
+    desc: "Chọn KLR thay vì Deep Learning vì ít tham số (chống quá khớp khi ít cú sốc) và giải thích rõ từng phút đèn bật do chỉ báo nào.",
+    points: [
+      "4 chốt chống rò rỉ: cuốn chiếu thuần quá khứ • trễ 1 phiên (DQ-08) • cách ly 5 phiên hậu chấn (3.420 phút) • khóa tham số từ E1.",
+      "Đầu ra 3 mức đèn: Xanh – Vàng – Đỏ kèm chuỗi giải trình trigger_reason.",
+      "M2 đạt ROC-AUC 0,6737 và cắt báo động giả từ 9,54% (M1) xuống 4,86%."
+    ],
+    links: ["cq3", "lead", "sens"]
+  },
+  lead: {
+    tag: "Điểm sáng thực nghiệm",
+    title: "Sự kiện 3 báo sớm 197 phút",
+    desc: "Khi cú sốc đến từ bán giải chấp tích tụ trong phiên (20/10/2025), mô hình M2 phát tín hiệu đỏ rất sớm trước khi thị trường thủng mốc -2%.",
+    points: [
+      "Lúc 09:15 sáng ngày 20/10/2025 (VN30 mới giảm -1,12%), M2 đã bật đỏ (điểm 0,54).",
+      "Mốc VN30 thủng -2,0% là 14:01 → tạo khoảng đệm phòng thủ đúng 197 phút.",
+      "Kiểm định Mann–Whitney U xác nhận khác biệt cực mạnh giữa phút căng thẳng vs thường (p = 4,01 × 10⁻¹⁶²)."
+    ],
+    links: ["klr", "limits", "workflow"]
+  },
+  sens: {
+    tag: "Độ nhạy tần suất",
+    title: "Khung 5 phút lọc nhiễu tốt hơn 1 phút",
+    desc: "Thử tổng hợp nến 1 phút sang 5 phút rồi chạy lặp toàn bộ kiểm định ngoài mẫu (E2+E3) để đo tác động của nhiễu vi cấu trúc.",
+    points: [
+      "PR-AUC của M2 tăng từ 0,1608 lên 0,1895 (cải thiện +17,8%).",
+      "Tỷ số nhiễu/tín hiệu (NSR) giảm từ 0,404 xuống 0,319.",
+      "Khuyến nghị thực tế: dùng nến 5m để phát đèn ổn định, nến 1m để soi quanh giờ ATO/ATC."
+    ],
+    links: ["klr", "workflow"]
+  },
+  pbi: {
+    tag: "Sản phẩm bàn giao",
+    title: "Power BI Dashboard 4 trang nền sáng",
+    desc: "Nối trực tiếp 8 bảng Parquet hình sao qua Power Query M và hơn 40 công thức DAX, chạy mượt trên máy cá nhân 0 đồng.",
+    points: [
+      "Trang 1: Radar rủi ro tổng quan, 5 thẻ KPI, nến VN30 & nhật ký lý do từng phút.",
+      "Trang 2: Liên thị trường Basis 1m, bảng 8 mã & hồ sơ thanh khoản chữ U HOSE.",
+      "Trang 3: Giải phẫu 3 cú sốc, kiểm định cắt bỏ & độ nhạy 1m vs 5m.",
+      "Trang 4: Quản trị chất lượng DE, đối soát 9 cặp nguồn & tăng tải 10x."
+    ],
+    links: ["star", "workflow", "goal"]
+  },
+  workflow: {
+    tag: "Quy trình sử dụng",
+    title: "Theo dõi rủi ro theo 3 khung giờ HOSE",
+    desc: "Định vị công cụ cho quản trị rủi ro phòng thủ tại công ty chứng khoán nhỏ, nhóm nghiên cứu và nhà đầu tư cá nhân.",
+    points: [
+      "08:30–09:00 (Trước mở cửa): kiểm cờ vĩ mô T-1 & AR 8 ngành trên Trang 1.",
+      "09:15–11:30 (Phiên sáng): theo dõi đèn M2 (ưu tiên 5m), Basis & BVC/VPIN.",
+      "13:00–14:30 (Phiên chiều): hành động phòng thủ sớm trước 14:30 khi thanh khoản dồn gấp 15× vào ATC."
+    ],
+    links: ["pbi", "lead", "sens"]
+  },
+  limits: {
+    tag: "Giới hạn trung thực",
+    title: "4 điểm hạn chế cần nói thẳng khi bảo vệ",
+    desc: "Hội đồng đánh giá rất cao sinh viên hiểu rõ giới hạn của dữ liệu mình làm thay vì chỉ khoe con số đẹp.",
+    points: [
+      "1. Thiếu sổ lệnh cấp 2: chiều 03/04/2025 khóa sàn ±7% làm Garman–Klass = 0, VPIN rơi về 0,07.",
+      "2. Tin qua đêm (E2): VN30 nhảy gap -3,06% ngay mở cửa → cảnh báo trong phiên âm -6 phút (dù ngày trước 02/04 M2 đã cảnh báo 19,3%).",
+      "3. Chỉ có 1 cú sốc (E1) trong tập hiệu chuẩn do kỷ luật chống rò rỉ.",
+      "4. AR 60 phiên biến đổi chậm nên trọng số = 0 ở khung phút; hiện chạy theo lô đóng băng."
+    ],
+    links: ["shocks", "l3", "future"]
+  },
+  future: {
+    tag: "Hướng phát triển",
+    title: "Bước tiếp theo sau khóa luận",
+    desc: "Kiến trúc mở đã sẵn nền để nâng cấp thành hệ thống giám sát thời gian thực quy mô toàn thị trường.",
+    points: [
+      "Mở rộng từ 11 mã lên toàn rổ VN100 / toàn sàn HOSE (bài test 10x đã chứng minh DuckDB chịu tải dư sức).",
+      "Thêm dữ liệu khối ngoại, tự doanh, VN30F2M và sổ lệnh chờ cấp 2.",
+      "Chuyển sang xử lý luồng thời gian thực qua WebSocket + mô hình học máy xác suất khi có thêm nhiều cú sốc."
+    ],
+    links: ["bench", "limits", "pbi"]
+  }
+};
+
+function selectNode(id) {
+  const item = DATA[id];
+  if (!item) return;
+  document.querySelectorAll(".node").forEach(el => el.classList.toggle("selected", el.dataset.id === id));
+  document.getElementById("pTag").textContent = item.tag;
+  document.getElementById("pTitle").textContent = item.title;
+  document.getElementById("pDesc").textContent = item.desc;
+  const ul = document.getElementById("pPoints");
+  ul.innerHTML = "";
+  item.points.forEach(pt => {
+    const li = document.createElement("li");
+    li.textContent = pt;
+    ul.appendChild(li);
+  });
+  const chips = document.getElementById("pChips");
+  chips.innerHTML = "";
+  item.links.forEach(lid => {
+    if (!DATA[lid]) return;
+    const b = document.createElement("span");
+    b.className = "chip";
+    b.textContent = DATA[lid].title;
+    b.onclick = () => selectNode(lid);
+    chips.appendChild(b);
+  });
+}
+
+document.querySelectorAll(".node").forEach(el => {
+  el.addEventListener("click", () => selectNode(el.dataset.id));
+});
+
+document.querySelectorAll(".btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    const f = btn.dataset.filter;
+    document.querySelectorAll(".lane").forEach(lane => {
+      lane.classList.toggle("dim", f !== "all" && lane.dataset.group !== f);
+    });
+  });
+});
+
+selectNode("goal");
+</script>
+</body>
+</html>

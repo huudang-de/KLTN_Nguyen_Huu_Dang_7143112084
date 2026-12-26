@@ -1,0 +1,58 @@
+﻿Dữ liệu và phương pháp
+
+00:00   Dữ liệu và phương pháp
+Làm sao kiểm tra một hệ thống cảnh báo như thể ta đang sống trong quá khứ? Bước đầu là cố định sáu mươi mốt tệp từ bốn nhà cung cấp.
+Tầng một theo dõi tỷ giá, sức mạnh đồng đô la và biến động quốc tế. Tầng hai ghi nhận diễn biến hằng ngày của các chỉ số và công cụ thị trường.
+Tầng ba cho biết cú sốc lan rộng giữa các ngành ra sao. Tầng bốn đi sâu vào từng phút giao dịch. Bốn tầng quan sát này khác với ba tầng xử lý dữ liệu ở chương một.
+00:25   Vì sao chọn 11 mã?
+Chỉ số cơ sở, hợp đồng tương lai và quỹ mô phỏng chỉ số tạo thành bộ ba để đối chiếu. Khi thị trường căng thẳng, ba công cụ có thể phản ứng khác nhau.
+Trong tám cổ phiếu, nhóm đầu đại diện cho cổ phiếu trụ có thanh khoản sâu. Nhóm thứ hai nhạy với đòn bẩy và chu kỳ kinh tế.
+Nhóm thứ ba đại diện cho bất động sản. Nhóm cuối gắn với công nghiệp và xuất khẩu. Cách chọn theo nhóm giúp so sánh các kiểu phản ứng với cùng một cú sốc.
+00:51   Ba cú sốc trong 186 phiên quan sát
+Cửa sổ đầu kéo dài sáu mươi hai phiên, xoay quanh cú sốc tỷ giá tháng tư năm hai nghìn không trăm hai mươi tư. Chỉ kỳ này được dùng để học tham số.
+Ở kỳ thứ hai, thông tin thuế quan đến qua đêm. Nếu thị trường giảm ngay khi mở cửa, tín hiệu trong phiên có rất ít thời gian phản ứng.
+Kỳ cuối liên quan đến áp lực giải chấp trong nước. Tác giả giữ nguyên tham số để kiểm định độc lập trên một cơ chế gây sốc khác.
+01:14   Theo dấu một bản ghi qua hệ thống
+Mỗi tệp tải về có một mã băm. Hệ thống tra sổ để nhận biết nội dung đã xử lý, tránh nạp trùng khi chạy lại.
+Nếu nguồn chính thiếu một phiên, hệ thống tìm bản ghi phù hợp ở nguồn dự phòng. Mã lô nạp giúp lần ngược về dữ liệu đầu vào.
+Dữ liệu đã kiểm tra được tổ chức thành tám bảng. Khi cập nhật, hệ thống ghi tệp tạm trước rồi mới thay thế tệp đích để hạn chế hỏng dữ liệu.
+01:37   Hai con số có thể là cùng một giá
+Giả sử nguồn thứ nhất ghi giá cổ phiếu là bốn mươi sáu nghìn bảy trăm đồng. Nguồn thứ hai lại trả về một con số nhỏ hơn một nghìn lần.
+Nguồn thứ hai dùng đơn vị nghìn đồng. Sau khi nhân một nghìn, hai mức giá trùng khớp. Nếu bỏ qua bước này, ta có thể tạo ra một cú sốc giả.
+Quy tắc quy đổi phụ thuộc đồng thời vào nguồn và loại tài sản. Chỉ số và giá hợp đồng tương lai vẫn được giữ theo điểm.
+02:01   Kiểm tra chất lượng và hiệu năng
+Tám quy tắc kiểm soát chất lượng phát hiện nhiều loại sai lệch. Ví dụ, một bản ghi có giá hợp lệ vẫn có thể nằm ngoài giờ giao dịch.
+Để kiểm tra bộ lọc, tác giả chủ động đưa vào sáu bản ghi đã biết lỗi. Sau xử lý, cần kiểm tra cả dòng bị tách và dòng hợp lệ được giữ lại.
+Trên cùng máy, nghiên cứu tăng quy mô dữ liệu lên mười lần rồi so sánh tốc độ, bộ nhớ và dung lượng lưu trữ của các cách xử lý.
+02:24   Đo áp lực vĩ mô và đồng pha ngành
+Để so sánh các chuỗi khác đơn vị, tác giả lấy giá trị quan sát trừ trung bình rồi chia cho độ lệch chuẩn của sáu mươi phiên trước.
+Với tám ngành, ta tính tỷ trọng phương sai do hai thành phần chính đầu tiên giải thích. Tỷ lệ càng cao, biến động càng tập trung vào ít yếu tố chung.
+Nếu hai thành phần giải thích tám mươi trên một trăm đơn vị phương sai, tỷ lệ hấp thụ là không phẩy tám. Để biết chiều giảm, vẫn cần đếm số ngành giảm sâu.
+02:48   Từ giá và khối lượng đến chỉ báo phút
+Lợi suất được tính từ hai giá đóng cửa liên tiếp trong cùng ngày, cùng mã và cùng kỳ sự kiện. Nhờ vậy, thay đổi qua đêm không bị tính thành biến động một phút.
+Độ biến động của sáu mươi phút trước giúp ước lượng khối lượng mua chủ động. Phần còn lại là bán. Sau đó, hệ thống đo độ mất cân bằng trên năm mươi nến.
+Quay lại ví dụ ở chương một. Nếu giá trị giao dịch quá nhỏ, phép chia có thể phóng đại biến động. Vì vậy, tác giả đặt ngưỡng tối thiểu cho mẫu số.
+03:15   Mỗi phép kiểm định trả lời câu hỏi nào?
+Tác giả kiểm tra cả lợi suất và trị tuyệt đối của lợi suất. Dù chiều tăng giảm khó đoán, những phút biến động lớn vẫn có thể xuất hiện liên tiếp.
+Ví dụ, ta xếp hạng điểm cảnh báo của phút căng thẳng và phút bình thường. Phép kiểm định một phía xem nhóm căng thẳng có xu hướng đạt điểm cao hơn hay không.
+Khi có nhiều nhóm, nghiên cứu kiểm tra khác biệt về phân phối ở mức ý nghĩa một phần trăm. Nếu có khác biệt, vẫn cần xem cụ thể nhóm nào tạo ra khoảng cách.
+03:40   Thế nào là một cảnh báo đúng?
+Mốc thứ nhất so chỉ số với giá đóng cửa phiên trước. Ví dụ, từ một nghìn điểm xuống chín trăm tám mươi điểm là vừa chạm ngưỡng.
+Mốc thứ hai bắt cú giảm nhanh trong một giờ, kể cả khi chỉ số chưa giảm đủ hai phần trăm so với hôm trước. Chỉ cần một trong hai điều kiện xảy ra.
+Tại mỗi phút, ta nhìn về phía trước để gán nhãn. Nếu trong một trăm hai mươi phút giao dịch tiếp theo có căng thẳng, nhãn bằng một. Nhãn này chỉ dùng để học và đánh giá.
+04:05   Chọn tín hiệu trong 42.383 phút dữ liệu
+Các chỉ báo phút phản ánh giao dịch tức thời. Năm chỉ báo ngày bổ sung bối cảnh vĩ mô và ngành từ phiên đã kết thúc.
+Với từng chỉ báo phút, hệ thống làm mượt trong mười lăm phút rồi so sánh với lịch sử khoảng năm phiên. Cách này giúp nhận ra mức bất thường so với giai đoạn gần đây.
+Trên kỳ đầu, thuật toán thử nhiều ngưỡng phân vị. Trong số các ngưỡng phát hiện được ít nhất tám phần trăm trường hợp, nó chọn mức có tỷ lệ nhiễu trên tín hiệu thấp nhất.
+04:30   Từ tín hiệu riêng đến ba mức cảnh báo
+Chỉ báo có tỷ lệ nhiễu từ một trở lên nhận trọng số bằng không. Với các chỉ báo còn lại, tỷ lệ càng thấp thì trọng số càng cao, sau đó tổng trọng số được chuẩn hóa về một.
+Tổng trọng số của bối cảnh ngày bị giới hạn ở bốn mươi phần trăm. Bộ lọc ba phút giúp giảm tình trạng đổi màu liên tục vì một biến động ngắn.
+Khi hiệu chuẩn, mức vàng cho phép tỷ lệ báo giả tối đa mười tám phần trăm, mức đỏ là sáu phần trăm. Mỗi cảnh báo nêu tối đa ba nguyên nhân chính.
+04:56   Bốn cách ngăn dữ liệu tương lai lọt vào mô hình
+Quy tắc một là lùi cửa sổ lịch sử một phút và tách từng kỳ. Quy tắc hai là mọi dữ liệu ngày phải đến từ một ngày trước ngày đang xét.
+Quy tắc ba là cách ly năm phiên sau mỗi cú sốc. Những phút này bị loại khỏi quá trình hiệu chuẩn và tính tỷ lệ báo giả vì thị trường có thể còn dư chấn.
+Quy tắc cuối cùng là khóa ngưỡng, trọng số và bộ lọc. Nếu xem kết quả kỳ hai rồi sửa tham số, kỳ hai sẽ mất vai trò kiểm định độc lập.
+05:22   So sánh công bằng trên 25.970 phút ngoài mẫu
+Mô hình cơ sở chỉ dùng lịch sử lợi suất và biến động gần đây của chỉ số. Đây là mốc để xem việc bổ sung dữ liệu có đáng công hay không.
+So sánh hai mô hình trên cùng tập phút giúp tách đóng góp của bối cảnh ngày. Cần xem đồng thời tỷ lệ phát hiện, báo giả và thời gian báo trước.
+Cuối cùng, tác giả gộp nến riêng từng ngày rồi chạy lại toàn bộ quy trình ở khung năm phút. Chương ba sẽ cho biết giảm nhiễu có bù được phần chi tiết bị mất hay không.

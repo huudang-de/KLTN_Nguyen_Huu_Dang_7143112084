@@ -1,0 +1,8 @@
+﻿test_name,hypothesis,n_group1,n_group2,median_group1,median_group2,statistic,p_value,significant_1pct
+Mann-Whitney U (greater),M2 (4 tầng) — Stress vs Normal (OOS),2207,23763,0.1469,0.0901,35331289.0,4.008e-162,True
+Mann-Whitney U (greater),M1 (Chỉ 1m) — Stress vs Normal (OOS),2207,23763,0.083,0.0545,32933716.5,4.373e-93,True
+Mann-Whitney U (greater),Baseline (VaR/Vol) — Stress vs Normal (OOS),2207,23735,0.3286,0.2528,31292741.0,3.33e-52,True
+Kruskal-Wallis H,Biên độ Basis (bps) theo 3 mức GREEN/YELLOW/RED (OOS),24307,515,18.548,30.5951,269.63,2.824e-59,True
+Kruskal-Wallis H,VPIN thị trường theo 3 mức GREEN/YELLOW/RED (OOS),24398,516,0.442,0.5519,1194.37,4.419e-260,True
+Kruskal-Wallis H,Biến động GK (bps) theo 3 mức GREEN/YELLOW/RED (OOS),24406,516,6.4537,10.8766,317.81,9.715e-70,True
+Kruskal-Wallis H,Lợi suất VN30 (%) theo 3 mức GREEN/YELLOW/RED (OOS),24551,522,0.0916,-0.4943,386.17,1.392e-84,True

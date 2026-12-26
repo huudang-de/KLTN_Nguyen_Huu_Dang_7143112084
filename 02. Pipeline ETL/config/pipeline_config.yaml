@@ -1,0 +1,97 @@
+# Cấu hình Pipeline Hệ thống Dữ liệu Đa phân khúc & Cảnh báo sớm TTCK Việt Nam
+project:
+  name: "VN-Stock-MultiSegment-EWS"
+  timezone: "Asia/Ho_Chi_Minh"
+  currency_unit: "VND"
+
+paths:
+  raw_dir: "data/raw"
+  staging_dir: "data/staging"
+  mart_dir: "data/mart"
+  quarantine_dir: "data/quarantine"
+  manifest_db: "data/etl_manifest.duckdb"
+  report_dir: "../05. Benchmark và Báo cáo"
+
+# Tầng 1: Bối cảnh Vĩ mô (khung ngày 1D - Yahoo Finance Chart API)
+macro_layer:
+  source: "yahoo"
+  interval: "1d"
+  date_from: "2023-01-01"
+  date_to: "2025-12-31"
+  symbols:
+    - {ticker: "VND=X", alias: "USDVND", description: "Tỷ giá USD/VND"}
+    - {ticker: "DX-Y.NYB", alias: "DXY", description: "Chỉ số sức mạnh đồng USD"}
+    - {ticker: "^VIX", alias: "VIX", description: "Chỉ số biến động toàn cầu CBOE VIX"}
+
+# Tầng 2: Thị trường chung & Công cụ liên phân khúc (khung ngày 1D - DNSE & đối soát VNDirect/VCI)
+market_layer:
+  primary_source: "dnse"
+  reconcile_source: "vndirect"
+  interval: "1D"
+  date_from: "2023-01-01"
+  date_to: "2025-12-31"
+  indices: ["VNINDEX", "VN30", "HNX", "HNX30", "UPCOM"]
+  derivatives: ["VN30F1M"]
+  etfs: ["E1VFVN30"]
+
+# Tầng 3: 8 Chỉ số Ngành chính thức của HOSE theo chuẩn ICB (khung ngày 1D - VCI)
+sector_layer:
+  source: "vci"
+  interval: "ONE_DAY"
+  date_from: "2023-01-01"
+  date_to: "2025-12-31"
+  indices:
+    - {symbol: "VNFIN", name: "Tài chính"}
+    - {symbol: "VNREAL", name: "Bất động sản"}
+    - {symbol: "VNMAT", name: "Nguyên vật liệu"}
+    - {symbol: "VNIND", name: "Công nghiệp"}
+    - {symbol: "VNCONS", name: "Tiêu dùng thiết yếu"}
+    - {symbol: "VNIT", name: "Công nghệ thông tin"}
+    - {symbol: "VNENE", name: "Năng lượng"}
+    - {symbol: "VNHEAL", name: "Chăm sóc sức khỏe"}
+  absorption_ratio:
+    rolling_window_days: 60
+    n_components: 2
+
+# Tầng 4: Vi cấu trúc cấp 1 phút (VCI làm nguồn chính; DNSE đối soát chéo VN30F1M & VN30)
+microstructure_1m:
+  primary_source: "vci"
+  reconcile_source: "dnse"
+  reconcile_symbols: ["VN30F1M", "VN30"]
+  cross_segment_symbols: ["VN30F1M", "VN30", "E1VFVN30"]
+  stock_groups:
+    group1_anchor: ["VCB", "FPT"]
+    group2_margin_sensitive: ["SSI", "HPG"]
+    group3_real_estate: ["VHM", "NVL"]
+    group4_macro_export: ["GMD", "VHC"]
+
+# Ba sự kiện cú sốc độc lập phục vụ hiệu chuẩn & kiểm định chống rò rỉ dữ liệu
+events:
+  - id: "E1_2024_04"
+    name: "Cú sốc tỷ giá USD/VND tháng 4/2024"
+    shock_date: "2024-04-15"
+    start_date: "2024-03-01"
+    end_date: "2024-05-31"
+    role: "calibration"
+  - id: "E2_2025_04"
+    name: "Cú sốc thuế quan đối ứng Hoa Kỳ tháng 4/2025"
+    shock_date: "2025-04-03"
+    start_date: "2025-03-01"
+    end_date: "2025-05-31"
+    role: "out_of_sample_validation"
+  - id: "E3_2025_10"
+    name: "Cú sốc giải chấp ký quỹ nội tại tháng 10/2025"
+    shock_date: "2025-10-20"
+    start_date: "2025-09-01"
+    end_date: "2025-11-30"
+    role: "blind_test"
+
+# Tham số quy trình chống rò rỉ dữ liệu & cảnh báo sớm KLR (1998)
+ews:
+  macro_sector_lag_days: 1        # Bắt buộc trễ T-1 cho biến khung ngày khi cảnh báo ở phút t ngày T
+  embargo_trading_days: 5         # Khoảng đệm cách ly hậu chấn sau cú sốc (López de Prado, 2018)
+  rolling_past_bars_1m: 1125      # ~5 phiên giao dịch quá khứ (~225 phút/phiên)
+  levels:
+    green: "Bình thường"
+    yellow: "Cảnh báo sớm"
+    red: "Rủi ro cao"

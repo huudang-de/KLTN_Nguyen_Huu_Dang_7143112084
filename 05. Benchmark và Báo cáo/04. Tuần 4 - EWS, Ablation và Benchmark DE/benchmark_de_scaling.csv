@@ -1,0 +1,5 @@
+﻿scale_factor,scale_num,n_symbols,n_rows,parquet_zstd_mb,csv_raw_mb,disk_saving_pct,duckdb_time_s,pandas_time_s,speedup_x,duckdb_rss_delta_mb,pandas_rss_delta_mb,duckdb_peak_py_mb,pandas_peak_py_mb,duckdb_rows_per_sec,pandas_rows_per_sec,exact_match
+1x,1,11,434755,23.23,131.95,82.39,0.0873,2.1916,25.1,8.44,260.0,0.26,282.11,4979395.0,198373.0,True
+2x,2,22,869510,42.8,267.22,83.98,0.1326,5.3352,40.25,10.31,565.55,0.26,564.19,6559147.0,162976.0,True
+5x,5,55,2173775,106.07,668.05,84.12,0.1474,12.5208,84.96,23.37,1443.0,0.26,1410.39,14750948.0,173614.0,True
+10x,10,110,4347550,212.19,1336.09,84.12,0.2124,25.2842,119.06,45.52,2738.54,0.26,2820.71,20471930.0,171948.0,True
